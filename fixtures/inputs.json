@@ -1,0 +1,19 @@
+{
+ "rows":[
+  {"id":"overlay-east","market":"RIVER","mutex":"photo-confirm","first_bucket":1000,"after_bucket":5000,"treatment_bps":5000,"limit_resubmits_bps":500,"min_observations":200,
+   "control_metrics":{"exposures":250,"resubmits":8,"completion":3100},
+   "treatment_metrics":{"exposures":252,"resubmits":9,"completion":3100}},
+  {"id":"thumbnail-west","market":"RIVER","mutex":"photo-confirm","first_bucket":5000,"after_bucket":8000,"treatment_bps":2500,"limit_resubmits_bps":700,"min_observations":100,
+   "control_metrics":{"exposures":240,"resubmits":6,"completion":3100},
+   "treatment_metrics":{"exposures":80,"resubmits":5,"completion":3100}},
+  {"id":"highland-canary","market":"HILL","mutex":"photo-confirm","first_bucket":0,"after_bucket":10000,"treatment_bps":5000,"limit_resubmits_bps":500,"min_observations":100,
+   "control_metrics":{"exposures":900,"resubmits":10,"completion":3090},
+   "treatment_metrics":{"exposures":300,"resubmits":9,"completion":3090}},
+  {"id":"empty-bucket","market":"RIVER","mutex":"photo-confirm","first_bucket":5000,"after_bucket":5000,"treatment_bps":2500,"limit_resubmits_bps":700,"min_observations":100}
+ ],
+ "query":{"participant":"visitor-07","market":"RIVER","mutex":"photo-confirm","at":3180,"max_age":120},
+ "blocked":"overlay-east",
+ "normal":{"used":["overlay-east"],"confirmation_layout":"overlay-compare","audience_bucket":3824,"variant_bucket":150,"delivery_reason":"guard_open"},
+ "degraded":{"used":[],"confirmation_layout":"side-by-side","audience_bucket":3824,"delivery_reason":"outside_rollout"},
+ "recovered":{"used":["overlay-east"],"confirmation_layout":"overlay-compare","audience_bucket":3824,"variant_bucket":150,"delivery_reason":"guard_open"}
+}

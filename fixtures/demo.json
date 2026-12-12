@@ -1,0 +1,310 @@
+[
+  {
+    "action": "stage-rows",
+    "data": {
+      "draft": "initial-source",
+      "base_generation": 0,
+      "rows": [
+        {
+          "id": "overlay-east",
+          "market": "RIVER",
+          "mutex": "photo-confirm",
+          "first_bucket": 1000,
+          "after_bucket": 5000,
+          "treatment_bps": 5000,
+          "limit_resubmits_bps": 500,
+          "min_observations": 200,
+          "control_metrics": {
+            "exposures": 250,
+            "resubmits": 8,
+            "completion": 3100
+          },
+          "treatment_metrics": {
+            "exposures": 252,
+            "resubmits": 9,
+            "completion": 3100
+          }
+        },
+        {
+          "id": "thumbnail-west",
+          "market": "RIVER",
+          "mutex": "photo-confirm",
+          "first_bucket": 5000,
+          "after_bucket": 8000,
+          "treatment_bps": 2500,
+          "limit_resubmits_bps": 700,
+          "min_observations": 100,
+          "control_metrics": {
+            "exposures": 240,
+            "resubmits": 6,
+            "completion": 3100
+          },
+          "treatment_metrics": {
+            "exposures": 80,
+            "resubmits": 5,
+            "completion": 3100
+          }
+        },
+        {
+          "id": "highland-canary",
+          "market": "HILL",
+          "mutex": "photo-confirm",
+          "first_bucket": 0,
+          "after_bucket": 10000,
+          "treatment_bps": 5000,
+          "limit_resubmits_bps": 500,
+          "min_observations": 100,
+          "control_metrics": {
+            "exposures": 900,
+            "resubmits": 10,
+            "completion": 3090
+          },
+          "treatment_metrics": {
+            "exposures": 300,
+            "resubmits": 9,
+            "completion": 3090
+          }
+        },
+        {
+          "id": "empty-bucket",
+          "market": "RIVER",
+          "mutex": "photo-confirm",
+          "first_bucket": 5000,
+          "after_bucket": 5000,
+          "treatment_bps": 2500,
+          "limit_resubmits_bps": 700,
+          "min_observations": 100
+        },
+        null
+      ]
+    },
+    "expect": {
+      "base_generation": 0
+    }
+  },
+  {
+    "action": "inspect-draft",
+    "data": {
+      "draft": "initial-source"
+    }
+  },
+  {
+    "action": "publish",
+    "data": {
+      "draft": "initial-source",
+      "expected_generation": 0
+    },
+    "expect": {
+      "generation": 1,
+      "item_count": 3
+    }
+  },
+  {
+    "action": "assign-photo-review",
+    "data": {
+      "query": {
+        "participant": "visitor-07",
+        "market": "RIVER",
+        "mutex": "photo-confirm",
+        "at": 3180,
+        "max_age": 120
+      },
+      "save_receipt": true
+    },
+    "expect": {
+      "generation": 1,
+      "gate_epoch": 0,
+      "decision": {
+        "used": [
+          "overlay-east"
+        ],
+        "confirmation_layout": "overlay-compare",
+        "audience_bucket": 3824,
+        "delivery_reason": "guard_open",
+        "variant_bucket": 150,
+        "allocation_deviation": 0.0893,
+        "window_evidence": {
+          "control_exposures": 250,
+          "treatment_exposures": 252,
+          "exposures_needed": 0,
+          "target_treatment_bps": 5000,
+          "resubmission_ceiling_bps": 500,
+          "window_end": 3100,
+          "window_age": 80,
+          "observed_treatment_bps": 5019.92,
+          "missing_treatment_exposures": -1.0,
+          "resubmission_bps": 357.14
+        }
+      }
+    }
+  },
+  {
+    "action": "exclude",
+    "data": {
+      "id": "overlay-east",
+      "expected_epoch": 0,
+      "reason": "源记录核对期间暂停使用"
+    },
+    "expect": {
+      "epoch": 1,
+      "excluded": true
+    }
+  },
+  {
+    "action": "assign-photo-review",
+    "data": {
+      "query": {
+        "participant": "visitor-07",
+        "market": "RIVER",
+        "mutex": "photo-confirm",
+        "at": 3180,
+        "max_age": 120
+      }
+    },
+    "expect": {
+      "generation": 1,
+      "gate_epoch": 1,
+      "decision": {
+        "used": [],
+        "confirmation_layout": "side-by-side",
+        "audience_bucket": 3824,
+        "delivery_reason": "outside_rollout"
+      }
+    }
+  },
+  {
+    "action": "assign-photo-review",
+    "data": {
+      "query": {
+        "participant": "visitor-07",
+        "market": "RIVER",
+        "mutex": "photo-confirm",
+        "at": 3180,
+        "max_age": 120
+      },
+      "expected_epoch": 0
+    },
+    "error": 409
+  },
+  {
+    "action": "stage-rows",
+    "data": {
+      "draft": "withdraw-item",
+      "base_generation": 1,
+      "rows": [
+        {
+          "id": "overlay-east",
+          "op": "withdraw"
+        }
+      ]
+    },
+    "expect": {
+      "base_generation": 1
+    }
+  },
+  {
+    "action": "publish",
+    "data": {
+      "draft": "withdraw-item",
+      "expected_generation": 1
+    },
+    "expect": {
+      "generation": 2,
+      "item_count": 2
+    }
+  },
+  {
+    "action": "rollback",
+    "data": {
+      "expected_generation": 2,
+      "target_generation": 1
+    },
+    "expect": {
+      "generation": 3,
+      "source_generation": 1
+    }
+  },
+  {
+    "action": "assign-photo-review",
+    "data": {
+      "query": {
+        "participant": "visitor-07",
+        "market": "RIVER",
+        "mutex": "photo-confirm",
+        "at": 3180,
+        "max_age": 120
+      }
+    },
+    "expect": {
+      "generation": 3,
+      "gate_epoch": 1,
+      "decision": {
+        "used": [],
+        "confirmation_layout": "side-by-side",
+        "audience_bucket": 3824,
+        "delivery_reason": "outside_rollout"
+      }
+    }
+  },
+  {
+    "action": "restore",
+    "data": {
+      "id": "overlay-east",
+      "expected_epoch": 1,
+      "reason": "数据所有方复核确认可用"
+    },
+    "expect": {
+      "epoch": 2,
+      "excluded": false
+    }
+  },
+  {
+    "action": "assign-photo-review",
+    "data": {
+      "query": {
+        "participant": "visitor-07",
+        "market": "RIVER",
+        "mutex": "photo-confirm",
+        "at": 3180,
+        "max_age": 120
+      }
+    },
+    "expect": {
+      "generation": 3,
+      "gate_epoch": 2,
+      "decision": {
+        "used": [
+          "overlay-east"
+        ],
+        "confirmation_layout": "overlay-compare",
+        "audience_bucket": 3824,
+        "delivery_reason": "guard_open",
+        "variant_bucket": 150,
+        "allocation_deviation": 0.0893,
+        "window_evidence": {
+          "control_exposures": 250,
+          "treatment_exposures": 252,
+          "exposures_needed": 0,
+          "target_treatment_bps": 5000,
+          "resubmission_ceiling_bps": 500,
+          "window_end": 3100,
+          "window_age": 80,
+          "observed_treatment_bps": 5019.92,
+          "missing_treatment_exposures": -1.0,
+          "resubmission_bps": 357.14
+        }
+      }
+    }
+  },
+  {
+    "action": "coverage",
+    "data": {
+      "generation": 3,
+      "window": 20
+    },
+    "expect": {
+      "current_generation": 3,
+      "current_gate_epoch": 2
+    }
+  }
+]
